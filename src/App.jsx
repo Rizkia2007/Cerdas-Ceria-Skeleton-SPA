@@ -60,7 +60,7 @@ export default function App() {
   return (
     <div className={isAdmin ? 'app app--admin' : 'app'}>
       <ScrollToHash />
-      <Header />
+      {!isAdmin && <Header />}
       {!isAdmin && <AppBar />}
       <main className="page-shell">
         <Suspense fallback={null}>
@@ -83,7 +83,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      <Footer />
+      {!isAdmin && <Footer />}
       {!isAdmin && <BottomNav />}
     </div>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, ChevronDown, CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { Banknote, Check, ChevronDown, CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { addRegistration } from '../utils/registrations.js';
 import './register.css';
 import './registerTweaks.css';
@@ -623,7 +623,8 @@ export default function Register() {
         </button>
 
         <p className="register-note">
-          Setelah mendaftar, tim kami akan menghubungi Anda melalui WhatsApp.
+          Pembayaran dilakukan secara tunai di tempat kursus. Setelah mendaftar, tim kami akan
+          menghubungi Anda melalui WhatsApp.
         </p>
       </form>
 
@@ -694,6 +695,14 @@ function SuccessModal({ data, onClose, onHome }) {
             <dd>{data.jadwal}</dd>
           </div>
         </dl>
+
+        <div className="modal-payment">
+          <Banknote size={22} aria-hidden="true" />
+          <p>
+            <strong>Pembayaran tunai di tempat kursus.</strong> Bayar langsung saat datang ke
+            tempat kursus, tidak perlu transfer.
+          </p>
+        </div>
 
         <p className="modal-note">
           Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi selanjutnya.
