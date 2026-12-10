@@ -635,10 +635,19 @@ export default function Register() {
   );
 }
 
+// Apakah masih ada isi di bawah yang belum terlihat?
+function hasMoreBelow(el) {
+  return !!el && el.scrollHeight - el.scrollTop - el.clientHeight > 8;
+}
+
 function SuccessModal({ data, onClose, onHome }) {
   const primaryRef = useRef(null);
+  const bodyRef = useRef(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  const checkScroll = () => setCanScrollDown(hasMoreBelow(bodyRef.current));
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
@@ -658,6 +667,22 @@ function SuccessModal({ data, onClose, onHome }) {
     };
   }, []);
 
+  // Cek petunjuk gulir saat popup tampil dan setiap ukuran layar berubah
+  useEffect(() => {
+    const el = bodyRef.current;
+    const check = () => setCanScrollDown(hasMoreBelow(bodyRef.current));
+    check();
+
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    if (el && observer) observer.observe(el);
+    window.addEventListener('resize', check);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', check);
+    };
+  }, []);
+
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
@@ -672,44 +697,69 @@ function SuccessModal({ data, onClose, onHome }) {
           <X size={20} />
         </button>
 
-        <div className="modal-icon">
-          <CheckCircle2 size={56} strokeWidth={2} />
+        {/* Isi popup: bagian ini yang bisa digulir kalau layar pendek */}
+        <div className={`modal-scroll ${canScrollDown ? 'has-more' : ''}`}>
+          <div className="modal-body" ref={bodyRef} onScroll={checkScroll}>
+            <div className="modal-icon">
+              <CheckCircle2 size={56} strokeWidth={2} />
+            </div>
+
+            <h2 id="modal-title">Pendaftaran Berhasil!</h2>
+            <p id="modal-desc" className="modal-lead">
+              Terima kasih, {data.namaOrtu}. Pendaftaran {data.namaAnak} sudah kami terima.
+            </p>
+
+            <dl className="modal-summary">
+              <div>
+                <dt>Nama Anak</dt>
+                <dd>{data.namaAnak}</dd>
+              </div>
+              <div>
+                <dt>Kelas / Paket</dt>
+                <dd>{data.paket}</dd>
+              </div>
+              <div>
+                <dt>Waktu Belajar</dt>
+                <dd>{data.jadwal}</dd>
+              </div>
+            </dl>
+
+            <div className="modal-payment">
+              <Banknote size={22} aria-hidden="true" />
+              <p>
+                <strong>Pembayaran tunai di tempat kursus.</strong> Bayar langsung saat datang ke
+                tempat kursus, tidak perlu transfer.
+              </p>
+            </div>
+
+            <p className="modal-note">
+              Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi selanjutnya.
+            </p>
+          </div>
+
+          {/* Petunjuk "masih bisa digulir": hanya muncul kalau ada isi di bawah */}
+          {canScrollDown && (
+            <button
+              type="button"
+              className="modal-scroll-hint"
+              aria-label="Gulir ke bawah"
+              onClick={() =>
+                bodyRef.current?.scrollBy({ top: 160, behavior: 'smooth' })
+              }
+            >
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        <h2 id="modal-title">Pendaftaran Berhasil!</h2>
-        <p id="modal-desc" className="modal-lead">
-          Terima kasih, {data.namaOrtu}. Pendaftaran {data.namaAnak} sudah kami terima.
-        </p>
-
-        <dl className="modal-summary">
-          <div>
-            <dt>Nama Anak</dt>
-            <dd>{data.namaAnak}</dd>
-          </div>
-          <div>
-            <dt>Kelas / Paket</dt>
-            <dd>{data.paket}</dd>
-          </div>
-          <div>
-            <dt>Waktu Belajar</dt>
-            <dd>{data.jadwal}</dd>
-          </div>
-        </dl>
-
-        <div className="modal-payment">
-          <Banknote size={22} aria-hidden="true" />
-          <p>
-            <strong>Pembayaran tunai di tempat kursus.</strong> Bayar langsung saat datang ke
-            tempat kursus, tidak perlu transfer.
-          </p>
-        </div>
-
-        <p className="modal-note">
-          Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi selanjutnya.
-        </p>
-
+        {/* Tombol: selalu menempel di bawah kartu */}
         <div className="modal-actions">
-          <button type="button" className="modal-btn modal-btn--primary" ref={primaryRef} onClick={onHome}>
+          <button
+            type="button"
+            className="modal-btn modal-btn--primary"
+            ref={primaryRef}
+            onClick={onHome}
+          >
             Kembali ke Beranda
           </button>
           <button type="button" className="modal-btn modal-btn--ghost" onClick={onClose}>
