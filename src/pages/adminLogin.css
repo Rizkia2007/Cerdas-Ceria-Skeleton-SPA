@@ -10,6 +10,7 @@
   --blue-dark: #1473d6;
   --blue-soft: #e4f2fd;
   --text: #2f3e5c;
+  --ink: #1b2a47;
   --muted: #6b7689;
   --border: #dfe5ee;
   --red: #d13438;
@@ -19,7 +20,9 @@
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  place-items: center;
+  padding: max(32px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px))
+    max(32px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
   background: #fff;
 }
 
@@ -29,150 +32,192 @@
   box-sizing: border-box;
 }
 
-/* ---------- Sisi kiri ---------- */
+/* ---------- Kartu besar: dua bagian ---------- */
+.login-shell {
+  width: 100%;
+  max-width: 980px;
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e6edf6;
+  border-radius: 28px;
+  box-shadow: 0 8px 24px rgba(20, 60, 110, 0.1), 0 1px 3px rgba(20, 60, 110, 0.06);
+}
+
+/* ---------- Bagian 1: panel biru ---------- */
 .login-aside {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 56px 56px 0;
+  gap: 28px;
+  padding: 44px 44px 40px;
   color: #fff;
-  background: linear-gradient(160deg, #2a9bf8 0%, #1473d6 100%);
+  background: linear-gradient(150deg, #2a9bf8 0%, #1473d6 55%, #0f5db3 100%);
 }
 
-.login-aside::before,
-.login-aside::after {
+/* Titik-titik halus */
+.login-aside::before {
   content: '';
   position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.3px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
+  mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
   pointer-events: none;
 }
 
-.login-aside::before {
-  width: 360px;
-  height: 360px;
-  top: -140px;
-  right: -120px;
-}
-
+/* Lingkaran besar di pojok */
 .login-aside::after {
-  width: 240px;
-  height: 240px;
-  bottom: 120px;
-  left: -90px;
+  content: '';
+  position: absolute;
+  right: -150px;
+  bottom: -170px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  pointer-events: none;
 }
 
-.login-aside-top {
+.login-aside > * {
   position: relative;
   z-index: 1;
-  max-width: 440px;
 }
 
-.login-aside-logo {
-  display: inline-grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  margin-bottom: 28px;
-  background: #fff;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(10, 60, 120, 0.25);
+.login-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.login-aside-logo img {
-  width: 60px;
-  height: auto;
+.login-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffd24d;
 }
 
-.login-aside h2 {
-  margin: 0 0 10px;
-  font-size: 34px;
+.login-aside-title {
+  margin: 0 0 12px;
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
 }
 
-.login-aside p {
-  margin: 0 0 28px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.login-aside ul {
-  list-style: none;
+.login-aside-text {
   margin: 0;
+  max-width: 340px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Balok huruf & angka (baca, tulis, hitung) */
+.login-blocks {
+  list-style: none;
+  margin: auto 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
   gap: 14px;
 }
 
-.login-aside li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.login-aside li svg {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  padding: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.login-aside-art {
+.login-block {
   position: relative;
-  z-index: 1;
-  align-self: center;
-  display: block;
-  width: min(280px, 65%);
-  height: auto;
-  margin-top: 24px;
-  margin-bottom: -6px;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 20px;
+  transform: rotate(var(--r, 0deg));
+  animation: login-float 5s ease-in-out infinite;
 }
 
-/* ---------- Sisi kanan ---------- */
+/* Baris kedua sedikit bergeser agar tersusun seperti balok */
+.login-block:nth-child(n + 4) {
+  left: 38px;
+}
+
+.login-block:nth-child(2) { animation-delay: -0.8s; }
+.login-block:nth-child(3) { animation-delay: -1.6s; }
+.login-block:nth-child(4) { animation-delay: -2.4s; }
+.login-block:nth-child(5) { animation-delay: -3.2s; }
+.login-block:nth-child(6) { animation-delay: -4s; }
+
+.login-block--yellow {
+  color: #1473d6;
+  background: #ffd24d;
+  box-shadow: 0 8px 18px rgba(8, 50, 110, 0.25), inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.login-block--white {
+  color: #1473d6;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(8, 50, 110, 0.25), inset 0 -4px 0 rgba(20, 115, 214, 0.1);
+}
+
+.login-block--glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 18px rgba(8, 50, 110, 0.18);
+}
+
+@keyframes login-float {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+  50% { transform: rotate(var(--r, 0deg)) translateY(-6px); }
+}
+
+/* ---------- Bagian 2: form ---------- */
 .login-panel {
   display: grid;
   place-items: center;
-  padding: 40px 32px;
+  padding: 48px 52px;
 }
 
-.login-card {
+.login-form {
   width: 100%;
-  max-width: 420px;
+  max-width: 360px;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.login-logo {
-  display: block;
-  width: 72px;
-  height: auto;
-  margin: 0 auto -4px;
+.login-head {
+  margin-bottom: 6px;
 }
 
-.login-card h1 {
-  margin: 0;
-  font-size: 28px;
+.login-form h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
   font-weight: 700;
-  color: var(--blue-dark);
-  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .login-lead {
-  margin: -8px 0 6px;
+  margin: 0;
   font-size: 15px;
   line-height: 1.6;
   color: var(--muted);
-  text-align: center;
 }
 
 .login-field {
@@ -184,9 +229,10 @@
 .login-field label {
   font-size: 14px;
   font-weight: 600;
+  color: var(--ink);
 }
 
-.login-card input {
+.login-form input {
   width: 100%;
   height: 50px;
   font-family: inherit;
@@ -200,22 +246,22 @@
   transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
 
-.login-card input::placeholder {
+.login-form input::placeholder {
   color: #a5adbb;
 }
 
-.login-card input:focus {
+.login-form input:focus {
   border-color: var(--blue);
   background: #fff;
   box-shadow: 0 0 0 4px rgba(31, 139, 242, 0.15);
 }
 
-.login-card input.has-error {
+.login-form input.has-error {
   border-color: #e5484d;
   background: #fff6f6;
 }
 
-.login-card input.has-error:focus {
+.login-form input.has-error:focus {
   box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.15);
 }
 
@@ -303,8 +349,9 @@
   background: var(--blue);
   border: 0;
   border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(31, 139, 242, 0.3);
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
 }
 
 .login-submit:hover {
@@ -318,6 +365,7 @@
 .login-submit:disabled {
   opacity: 0.75;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .login-spin {
@@ -340,43 +388,97 @@
   text-decoration: underline;
 }
 
-/* ---------- iPad & HP: satu kolom, tampil seperti aplikasi ---------- */
-@media (max-width: 900px) {
+/* ---------- Tablet & HP: dua bagian ditumpuk, tetap satu kartu ---------- */
+@media (max-width: 820px) {
   .login-page {
+    padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  .login-shell {
+    max-width: 520px;
+    min-height: 0;
     grid-template-columns: 1fr;
-    background: linear-gradient(180deg, var(--blue-soft) 0%, #fff 55%);
+    border-radius: 24px;
   }
 
   .login-aside {
-    display: none;
+    gap: 14px;
+    padding: 28px 28px 26px;
+  }
+
+  .login-aside::after {
+    right: -120px;
+    bottom: -190px;
+    width: 300px;
+    height: 300px;
+  }
+
+  .login-aside-title {
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+
+  .login-aside-text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* Balok jadi satu baris kecil */
+  .login-blocks {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 6px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .login-block {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: clamp(18px, 6vw, 26px);
+    border-radius: 14px;
+    animation: none;
+  }
+
+  .login-block:nth-child(n + 4) {
+    left: 0;
   }
 
   .login-panel {
-    padding: calc(24px + env(safe-area-inset-top, 0px)) 16px
-      calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 32px 28px 34px;
   }
 
-  .login-card {
-    max-width: 440px;
-    padding: 32px 24px 26px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    box-shadow: 0 16px 40px rgba(20, 60, 110, 0.1);
+  .login-form {
+    max-width: none;
+  }
+
+  .login-form h1 {
+    font-size: 28px;
   }
 }
 
-@media (max-width: 600px) {
-  .login-card input {
+@media (max-width: 480px) {
+  .login-aside {
+    padding: 24px 22px 22px;
+  }
+
+  .login-panel {
+    padding: 28px 22px 30px;
+  }
+
+  .login-form input {
     font-size: 16px; /* mencegah zoom otomatis di iPhone */
   }
 
-  .login-card h1 {
+  .login-form h1 {
     font-size: 26px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .login-block,
   .login-spin {
     animation: none;
   }

@@ -1,21 +1,24 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import {
-  AlertCircle,
-  Check,
-  Eye,
-  EyeOff,
-  LoaderCircle,
-  TriangleAlert,
-} from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { isLoggedIn, login } from '../utils/auth.js';
 import './adminLogin.css';
 
-const highlights = [
-  'Lihat pendaftar baru setiap hari',
-  'Hubungi orang tua lewat WhatsApp',
-  'Catat status pendaftaran dengan mudah',
+// Hiasan di panel kiri: balok huruf & angka (baca, tulis, hitung)
+const blocks = [
+  { char: 'A', tone: 'yellow', rotate: '-8deg' },
+  { char: 'B', tone: 'white', rotate: '5deg' },
+  { char: 'C', tone: 'glass', rotate: '-4deg' },
+  { char: '1', tone: 'glass', rotate: '6deg' },
+  { char: '2', tone: 'yellow', rotate: '-6deg' },
+  { char: '3', tone: 'white', rotate: '4deg' },
 ];
+
+// Di HP, fokus otomatis memunculkan keyboard dan menutupi tampilan; hanya aktif di perangkat dengan mouse
+const canAutoFocus =
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(hover: hover)').matches;
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -79,138 +82,127 @@ export default function AdminLogin() {
 
   return (
     <div className="login-page">
-      {/* Sisi kiri: hanya tampil di layar lebar */}
-      <aside className="login-aside" aria-hidden="true">
-        <div className="login-aside-top">
-          <span className="login-aside-logo">
-            <img src="/images/logo.png" alt="" width="556" height="448" />
-          </span>
-          <h2>Halo, Admin!</h2>
-          <p>Kelola pendaftaran kursus calistung Cerdas Ceria dari satu tempat.</p>
+      {/* Satu kartu, dua bagian: panel kiri (atas di HP) dan form */}
+      <div className="login-shell">
+        <aside className="login-aside" aria-hidden="true">
+          <span className="login-eyebrow">Cerdas Ceria</span>
 
-          <ul>
-            {highlights.map((item) => (
-              <li key={item}>
-                <Check size={16} strokeWidth={3} />
-                {item}
+          <div className="login-aside-copy">
+            <p className="login-aside-title">Kelola pendaftaran dengan lebih rapi.</p>
+            <p className="login-aside-text">
+              Pantau pendaftar baru dan tindak lanjuti setiap pendaftaran dari satu tempat.
+            </p>
+          </div>
+
+          <ul className="login-blocks">
+            {blocks.map((item) => (
+              <li
+                key={item.char}
+                className={`login-block login-block--${item.tone}`}
+                style={{ '--r': item.rotate }}
+              >
+                {item.char}
               </li>
             ))}
           </ul>
-        </div>
+        </aside>
 
-        <img
-          className="login-aside-art"
-          src="/images/register/hero.png"
-          alt=""
-          width="292"
-          height="257"
-        />
-      </aside>
+        <section className="login-panel">
+          <form className="login-form" onSubmit={handleSubmit} noValidate>
+            <header className="login-head">
+              <h1>Selamat datang</h1>
+              <p className="login-lead">Silakan masuk untuk melanjutkan.</p>
+            </header>
 
-      {/* Sisi kanan: form login */}
-      <section className="login-panel">
-        <form className="login-card" onSubmit={handleSubmit} noValidate>
-          <img
-            className="login-logo"
-            src="/images/logo.png"
-            alt="Cerdas Ceria"
-            width="556"
-            height="448"
-          />
-
-          <h1>Masuk Admin</h1>
-          <p className="login-lead">
-            Masuk untuk melihat dan mengelola data pendaftaran.
-          </p>
-
-          {error && (
-            <p className="login-error" role="alert">
-              <AlertCircle size={18} aria-hidden="true" />
-              {error}
-            </p>
-          )}
-
-          <div className="login-field">
-            <label htmlFor="login-username">Username</label>
-            <input
-              id="login-username"
-              type="text"
-              name="username"
-              value={form.username}
-              onChange={handleChange}
-              className={fieldErrors.username ? 'has-error' : undefined}
-              autoComplete="username"
-              autoCapitalize="none"
-              spellCheck="false"
-              autoFocus
-              placeholder="Masukkan username"
-              aria-invalid={fieldErrors.username ? true : undefined}
-              aria-describedby={fieldErrors.username ? 'login-username-msg' : undefined}
-            />
-            {fieldErrors.username && (
-              <em className="login-field-error" id="login-username-msg">
-                {fieldErrors.username}
-              </em>
+            {error && (
+              <p className="login-error" role="alert">
+                <AlertCircle size={18} aria-hidden="true" />
+                {error}
+              </p>
             )}
-          </div>
 
-          <div className="login-field">
-            <label htmlFor="login-password">Password</label>
-            <div className="login-password">
+            <div className="login-field">
+              <label htmlFor="login-username">Username</label>
               <input
-                id="login-password"
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                value={form.password}
+                id="login-username"
+                type="text"
+                name="username"
+                value={form.username}
                 onChange={handleChange}
-                onKeyDown={updateCaps}
-                onKeyUp={updateCaps}
-                onBlur={() => setCapsOn(false)}
-                className={fieldErrors.password ? 'has-error' : undefined}
-                autoComplete="current-password"
-                placeholder="Masukkan password"
-                aria-invalid={fieldErrors.password ? true : undefined}
-                aria-describedby={fieldErrors.password ? 'login-password-msg' : undefined}
+                className={fieldErrors.username ? 'has-error' : undefined}
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck="false"
+                autoFocus={canAutoFocus}
+                placeholder="Masukkan username"
+                aria-invalid={fieldErrors.username ? true : undefined}
+                aria-describedby={fieldErrors.username ? 'login-username-msg' : undefined}
               />
-              <button
-                type="button"
-                className="login-toggle"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-                aria-pressed={showPassword}
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
+              {fieldErrors.username && (
+                <em className="login-field-error" id="login-username-msg">
+                  {fieldErrors.username}
+                </em>
+              )}
             </div>
-            {fieldErrors.password && (
-              <em className="login-field-error" id="login-password-msg">
-                {fieldErrors.password}
-              </em>
-            )}
-            {capsOn && (
-              <em className="login-caps">
-                <TriangleAlert size={14} aria-hidden="true" />
-                Caps Lock sedang aktif.
-              </em>
-            )}
-          </div>
 
-          <button type="submit" className="login-submit" disabled={loading}>
-            {loading ? (
-              <>
-                <LoaderCircle size={18} className="login-spin" aria-hidden="true" />
-                Memeriksa…
-              </>
-            ) : (
-              'Masuk'
-            )}
-          </button>
+            <div className="login-field">
+              <label htmlFor="login-password">Password</label>
+              <div className="login-password">
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  value={form.password}
+                  onChange={handleChange}
+                  onKeyDown={updateCaps}
+                  onKeyUp={updateCaps}
+                  onBlur={() => setCapsOn(false)}
+                  className={fieldErrors.password ? 'has-error' : undefined}
+                  autoComplete="current-password"
+                  placeholder="Masukkan password"
+                  aria-invalid={fieldErrors.password ? true : undefined}
+                  aria-describedby={fieldErrors.password ? 'login-password-msg' : undefined}
+                />
+                <button
+                  type="button"
+                  className="login-toggle"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
+              {fieldErrors.password && (
+                <em className="login-field-error" id="login-password-msg">
+                  {fieldErrors.password}
+                </em>
+              )}
+              {capsOn && (
+                <em className="login-caps">
+                  <TriangleAlert size={14} aria-hidden="true" />
+                  Caps Lock sedang aktif.
+                </em>
+              )}
+            </div>
 
-          <Link to="/" className="login-back">
-            ← Kembali ke Beranda
-          </Link>
-        </form>
-      </section>
+            <button type="submit" className="login-submit" disabled={loading}>
+              {loading ? (
+                <>
+                  <LoaderCircle size={18} className="login-spin" aria-hidden="true" />
+                  Memeriksa…
+                </>
+              ) : (
+                'Masuk'
+              )}
+            </button>
+
+            <Link to="/" className="login-back">
+              ← Kembali ke Beranda
+            </Link>
+          </form>
+        </section>
+      </div>
     </div>
   );
 }
