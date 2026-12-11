@@ -1,10 +1,17 @@
 const STORAGE_KEY = 'cerdasCeriaRegistrations';
 
-export const STATUS_OPTIONS = ['Baru', 'Sudah dihubungi', 'Terdaftar'];
+export const STATUS_OPTIONS = ['Baru', 'Sudah dihubungi', 'Sudah bayar', 'Batal'];
+
+// Data lama memakai status "Terdaftar"; sekarang namanya "Sudah bayar"
+const LEGACY_STATUS = { Terdaftar: 'Sudah bayar' };
 
 export function getRegistrations() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return list.map((item) => ({
+      ...item,
+      status: LEGACY_STATUS[item.status] || item.status,
+    }));
   } catch {
     return [];
   }

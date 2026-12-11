@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banknote, Check, ChevronDown, CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
-import { addRegistration } from '../utils/registrations.js';
+import { createRegistration } from '../utils/adminApi.js';
 import './register.css';
 import './registerTweaks.css';
 import './registerModal.css';
@@ -262,6 +262,8 @@ export default function Register() {
   const [selectedPackage, setSelectedPackage] = useState('Paket Lengkap');
   const [selectedSchedule, setSelectedSchedule] = useState(schedules[0]);
   const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [success, setSuccess] = useState(null); // data pendaftaran untuk popup
   const formRef = useRef(null);
   const navigate = useNavigate();
@@ -290,12 +292,14 @@ export default function Register() {
     setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
-  const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
     const found = validateAll(values);
     setErrors(found);
     setSubmitAttempted(true);
+    setSubmitError('');
 
     const firstInvalid = fieldOrder.find((name) => found[name]);
     if (firstInvalid) {
@@ -317,15 +321,21 @@ export default function Register() {
       catatan: values.catatan.trim(),
     };
 
-    // Simpan supaya muncul di halaman admin
-    addRegistration(registration);
-
-    setSuccess({
-      namaOrtu: registration.namaOrtu,
-      namaAnak: registration.namaAnak,
-      paket: registration.paket,
-      jadwal: registration.jadwal,
-    });
+    setSubmitting(true);
+    try {
+      // Dikirim lewat adminApi (nanti ke server). Popup hanya muncul kalau berhasil.
+      await createRegistration(registration);
+      setSuccess({
+        namaOrtu: registration.namaOrtu,
+        namaAnak: registration.namaAnak,
+        paket: registration.paket,
+        jadwal: registration.jadwal,
+      });
+    } catch {
+      setSubmitError('Pendaftaran belum terkirim. Periksa koneksi internet Anda lalu coba lagi.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // Tutup popup -> form dikosongkan agar siap dipakai lagi
@@ -334,6 +344,7 @@ export default function Register() {
     setValues(emptyForm);
     setErrors({});
     setSubmitAttempted(false);
+    setSubmitError('');
     setSelectedPackage('Paket Lengkap');
     setSelectedSchedule(schedules[0]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -617,9 +628,16 @@ export default function Register() {
           </p>
         )}
 
+                {submitError && (
+          <p className="form-alert" role="alert">
+            <AlertCircle size={18} aria-hidden="true" />
+            {submitError}
+          </p>
+        )}
+
         {/* Tombol */}
-        <button type="submit" className="register-submit">
-          Daftar Sekarang →
+        <button type="submit" className="register-submit" disabled={submitting}>
+          {submitting ? 'Mengirim…' : 'Daftar Sekarang →'}
         </button>
 
         <p className="register-note">

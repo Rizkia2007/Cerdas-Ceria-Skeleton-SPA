@@ -1,299 +1,290 @@
-import { useMemo, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
-import { Download, LogOut, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  STATUS_OPTIONS,
-  deleteRegistration,
-  getRegistrations,
-  updateStatus,
-} from '../utils/registrations.js';
-import { isLoggedIn, logout } from '../utils/auth.js';
+  ArrowRight,
+  Ban,
+  Banknote,
+  Inbox,
+  MessageCircle,
+  PhoneCall,
+  TriangleAlert,
+  UserPlus,
+  Users,
+} from 'lucide-react';
+import AdminLayout from '../components/AdminLayout.jsx';
+import { getRegistrations, getStats, statusKey } from '../utils/adminApi.js';
+import {
+  formatLongDate,
+  initials,
+  timeAgo,
+  useOnAdminChanged,
+  whatsappLink,
+  whatsappMessage,
+} from '../utils/adminHelpers.js';
 import './admin.css';
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleString('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
+const PACKAGES = ['Kelas Membaca', 'Kelas Menulis', 'Kelas Berhitung', 'Paket Lengkap'];
 
-function whatsappLink(number) {
-  let digits = String(number).replace(/\D/g, '');
-  if (digits.startsWith('0')) digits = `62${digits.slice(1)}`;
-  return `https://wa.me/${digits}`;
-}
-
-function downloadCsv(rows) {
-  const header = [
-    'Tanggal',
-    'Nama Orang Tua',
-    'WhatsApp',
-    'Email',
-    'Alamat',
-    'Nama Anak',
-    'Usia',
-    'Paket',
-    'Jadwal',
-    'Catatan',
-    'Status',
-  ];
-  const escape = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
-  const lines = rows.map((r) =>
-    [
-      formatDate(r.createdAt),
-      r.namaOrtu,
-      r.whatsapp,
-      r.email,
-      r.alamat,
-      r.namaAnak,
-      r.usia,
-      r.paket,
-      r.jadwal,
-      r.catatan,
-      r.status,
-    ]
-      .map(escape)
-      .join(',')
-  );
-  const csv = `\uFEFF${[header.map(escape).join(','), ...lines].join('\n')}`;
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'data-pendaftaran-cerdas-ceria.csv';
-  link.click();
-  URL.revokeObjectURL(url);
-}
+// Penjelasan status, ditampilkan di Dashboard supaya jelas artinya
+const STEPS = [
+  {
+    status: 'Baru',
+    tone: 'amber',
+    icon: UserPlus,
+    label: 'Langkah 1',
+    text: 'Orang tua baru mengisi formulir. Admin belum menghubungi.',
+  },
+  {
+    status: 'Sudah dihubungi',
+    tone: 'sky',
+    icon: PhoneCall,
+    label: 'Langkah 2',
+    text: 'Admin sudah menghubungi orang tua lewat WhatsApp dan menunggu jawaban.',
+  },
+  {
+    status: 'Sudah bayar',
+    tone: 'green',
+    icon: Banknote,
+    label: 'Langkah 3',
+    text: 'Orang tua datang dan membayar tunai di tempat kursus. Anak resmi belajar.',
+  },
+  {
+    status: 'Batal',
+    tone: 'red',
+    icon: Ban,
+    label: 'Kapan saja',
+    text: 'Orang tua memutuskan tidak jadi mendaftar. Bisa dipilih di langkah mana pun.',
+  },
+];
 
 export default function Admin() {
-  // Belum login? arahkan ke halaman login
-  if (!isLoggedIn()) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
-  return <AdminDashboard />;
+  return (
+    <AdminLayout>
+      <Dashboard />
+    </AdminLayout>
+  );
 }
 
-function AdminDashboard() {
-  const navigate = useNavigate();
-  const [registrations, setRegistrations] = useState(getRegistrations);
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('Semua');
-  const [openId, setOpenId] = useState(null);
+function Dashboard() {
+  const [stats, setStats] = useState(null);
+  const [rows, setRows] = useState([]);
+  const [error, setError] = useState('');
+  const reqId = useRef(0);
 
-  const stats = useMemo(
-    () => ({
-      total: registrations.length,
-      baru: registrations.filter((r) => r.status === 'Baru').length,
-      dihubungi: registrations.filter((r) => r.status === 'Sudah dihubungi').length,
-      terdaftar: registrations.filter((r) => r.status === 'Terdaftar').length,
-    }),
-    [registrations]
-  );
-
-  const filtered = registrations.filter((r) => {
-    const keyword = search.trim().toLowerCase();
-    const matchSearch =
-      !keyword ||
-      [r.namaAnak, r.namaOrtu, r.whatsapp, r.paket]
-        .join(' ')
-        .toLowerCase()
-        .includes(keyword);
-    const matchStatus = statusFilter === 'Semua' || r.status === statusFilter;
-    return matchSearch && matchStatus;
-  });
-
-  const handleLogout = () => {
-    logout();
-    navigate('/admin/login', { replace: true });
-  };
-
-  const handleDelete = (item) => {
-    if (window.confirm(`Hapus pendaftaran ${item.namaAnak}?`)) {
-      setRegistrations(deleteRegistration(item.id));
+  const load = useCallback(async () => {
+    const id = ++reqId.current;
+    try {
+      const [s, list] = await Promise.all([getStats(), getRegistrations()]);
+      if (id !== reqId.current) return;
+      setStats(s);
+      setRows(list);
+      setError('');
+    } catch {
+      if (id === reqId.current) setError('Data belum bisa dimuat. Periksa koneksi lalu coba lagi.');
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+  useOnAdminChanged(load);
+
+  const value = (n) => (stats ? n : '–');
+
+  const cards = [
+    {
+      label: 'Total pendaftar',
+      hint: 'Semua pendaftaran yang masuk',
+      icon: Users,
+      tone: 'blue',
+      count: stats?.total,
+      to: '/admin/pendaftar',
+    },
+    {
+      label: 'Pendaftar baru',
+      hint: 'Belum dihubungi',
+      icon: UserPlus,
+      tone: 'amber',
+      count: stats?.baru,
+      to: '/admin/pendaftar?status=Baru',
+    },
+    {
+      label: 'Sudah dihubungi',
+      hint: 'Menunggu konfirmasi',
+      icon: PhoneCall,
+      tone: 'sky',
+      count: stats?.sudahDihubungi,
+      to: `/admin/pendaftar?status=${encodeURIComponent('Sudah dihubungi')}`,
+    },
+    {
+      label: 'Sudah bayar',
+      hint: 'Anak yang sudah resmi belajar',
+      icon: Banknote,
+      tone: 'green',
+      count: stats?.sudahBayar,
+      to: `/admin/pendaftar?status=${encodeURIComponent('Sudah bayar')}`,
+    },
+  ];
+
+  const byPackage = useMemo(() => {
+    const counts = new Map(PACKAGES.map((name) => [name, 0]));
+    rows.forEach((item) => counts.set(item.paket, (counts.get(item.paket) || 0) + 1));
+    return [...counts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [rows]);
+  const maxCount = Math.max(1, ...byPackage.map((item) => item.count));
+
+  const recent = rows.slice(0, 5);
 
   return (
-    <div className="admin-page">
-      <header className="admin-header">
+    <>
+      <header className="admin-pagehead">
         <div>
-          <h1>Data Pendaftaran</h1>
-          <p>Daftar calon siswa yang mendaftar lewat formulir.</p>
-        </div>
-
-        <div className="admin-actions">
-          <button
-            type="button"
-            className="admin-export"
-            onClick={() => downloadCsv(filtered)}
-            disabled={filtered.length === 0}
-          >
-            <Download size={14} />
-            Unduh CSV
-          </button>
-
-          <button type="button" className="admin-logout" onClick={handleLogout}>
-            <LogOut size={14} />
-            Keluar
-          </button>
+          <h1>Dashboard</h1>
+          <p>{formatLongDate()}. Ringkasan pendaftaran kursus Cerdas Ceria.</p>
         </div>
       </header>
 
-      <div className="admin-stats">
-        <div>
-          <strong>{stats.total}</strong>
-          <span>Total pendaftar</span>
+      {error && (
+        <div className="admin-alert" role="alert">
+          <TriangleAlert size={18} aria-hidden="true" />
+          <span>{error}</span>
+          <button type="button" onClick={load}>
+            Coba lagi
+          </button>
         </div>
-        <div>
-          <strong>{stats.baru}</strong>
-          <span>Baru</span>
-        </div>
-        <div>
-          <strong>{stats.dihubungi}</strong>
-          <span>Sudah dihubungi</span>
-        </div>
-        <div>
-          <strong>{stats.terdaftar}</strong>
-          <span>Terdaftar</span>
-        </div>
-      </div>
+      )}
 
-      <div className="admin-toolbar">
-        <input
-          type="search"
-          placeholder="Cari nama anak, orang tua, atau paket"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-        >
-          <option>Semua</option>
-          {STATUS_OPTIONS.map((status) => (
-            <option key={status}>{status}</option>
-          ))}
-        </select>
-      </div>
+      {/* Kartu angka: klik untuk melihat daftarnya */}
+      <section className="admin-stats" aria-label="Ringkasan jumlah pendaftar">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link key={card.label} to={card.to} className={`admin-stat tone-${card.tone}`}>
+              <div className="admin-stat-top">
+                <span className="admin-stat-icon">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <ArrowRight size={18} className="admin-stat-arrow" aria-hidden="true" />
+              </div>
+              <strong>{value(card.count)}</strong>
+              <span className="admin-stat-label">{card.label}</span>
+              <small>{card.hint}</small>
+            </Link>
+          );
+        })}
+      </section>
 
-      {registrations.length === 0 ? (
-        <div className="admin-empty">
-          Belum ada pendaftaran. Data akan muncul di sini setelah ada orang tua
-          yang mengisi formulir pendaftaran.
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="admin-empty">
-          Tidak ada data yang cocok dengan pencarian.
-        </div>
-      ) : (
-        <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Tanggal</th>
-                <th>Anak</th>
-                <th>Orang Tua</th>
-                <th>Paket</th>
-                <th>Jadwal</th>
-                <th>Status</th>
-                <th aria-label="Aksi"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((item) => (
-                <FragmentRow
-                  key={item.id}
-                  item={item}
-                  isOpen={openId === item.id}
-                  onToggle={() =>
-                    setOpenId(openId === item.id ? null : item.id)
-                  }
-                  onStatus={(status) =>
-                    setRegistrations(updateStatus(item.id, status))
-                  }
-                  onDelete={() => handleDelete(item)}
-                />
+      <div className="admin-grid">
+        {/* Pendaftar terbaru */}
+        <section className="admin-card">
+          <div className="admin-card-head">
+            <h2>Pendaftar terbaru</h2>
+            <Link to="/admin/pendaftar" className="admin-link">
+              Lihat semua <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {recent.length === 0 ? (
+            <div className="admin-empty admin-empty--compact">
+              <span className="admin-empty-icon">
+                <Inbox size={26} aria-hidden="true" />
+              </span>
+              <h3>Belum ada pendaftar</h3>
+              <p>Pendaftaran dari formulir akan muncul di sini.</p>
+            </div>
+          ) : (
+            <ul className="admin-list">
+              {recent.map((item) => (
+                <li key={item.id} className="admin-list-item">
+                  <span className="admin-avatar">{initials(item.namaAnak)}</span>
+                  <div className="admin-list-main">
+                    <strong>{item.namaAnak}</strong>
+                    <span>
+                      {item.paket} · {item.jadwal}
+                    </span>
+                  </div>
+                  <div className="admin-list-side">
+                    <div className="admin-list-meta">
+                      <span className={`admin-status status-${statusKey(item.status)}`}>
+                        {item.status}
+                      </span>
+                      <small>{timeAgo(item.createdAt)}</small>
+                    </div>
+                    <a
+                      className="admin-iconbtn admin-iconbtn--wa"
+                      href={whatsappLink(item.whatsapp, whatsappMessage(item))}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Hubungi ${item.namaOrtu} lewat WhatsApp`}
+                      title="Hubungi lewat WhatsApp"
+                    >
+                      <MessageCircle size={18} />
+                    </a>
+                  </div>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </ul>
+          )}
+        </section>
 
-      <p className="admin-footnote">
-        Data tersimpan di browser ini saja (belum terhubung ke server), jadi
-        hanya terlihat di perangkat yang sama.
-      </p>
-    </div>
-  );
-}
-
-function FragmentRow({ item, isOpen, onToggle, onStatus, onDelete }) {
-  return (
-    <>
-      <tr className={isOpen ? 'is-open' : ''}>
-        <td data-label="Tanggal">{formatDate(item.createdAt)}</td>
-        <td data-label="Anak">
-          <button type="button" className="admin-link" onClick={onToggle}>
-            {item.namaAnak}
-          </button>
-          <small>{item.usia} tahun</small>
-        </td>
-        <td data-label="Orang Tua">
-          {item.namaOrtu}
-          <small>
-            <a href={whatsappLink(item.whatsapp)} target="_blank" rel="noreferrer">
-              {item.whatsapp}
-            </a>
-          </small>
-        </td>
-        <td data-label="Paket">{item.paket}</td>
-        <td data-label="Jadwal">{item.jadwal}</td>
-        <td data-label="Status">
-          <select
-            className={`status-select status-${item.status.replace(/\s/g, '-').toLowerCase()}`}
-            value={item.status}
-            onChange={(e) => onStatus(e.target.value)}
-          >
-            {STATUS_OPTIONS.map((status) => (
-              <option key={status}>{status}</option>
+        {/* Per paket */}
+        <section className="admin-card">
+          <div className="admin-card-head">
+            <h2>Pendaftar per paket</h2>
+          </div>
+          <div className="admin-bars">
+            {byPackage.map((item) => (
+              <div key={item.name} className="admin-bar-row">
+                <div className="admin-bar-label">
+                  {item.name}
+                  <span>{item.count}</span>
+                </div>
+                <div className="admin-bar-track">
+                  <div
+                    className="admin-bar-fill"
+                    style={{ width: `${(item.count / maxCount) * 100}%` }}
+                  />
+                </div>
+              </div>
             ))}
-          </select>
-        </td>
-        <td>
-          <button
-            type="button"
-            className="admin-delete"
-            onClick={onDelete}
-            aria-label={`Hapus pendaftaran ${item.namaAnak}`}
-          >
-            <Trash2 size={14} />
-          </button>
-        </td>
-      </tr>
+            {stats && stats.batal > 0 && (
+              <p className="admin-note">{stats.batal} pendaftaran berstatus batal.</p>
+            )}
+          </div>
+        </section>
+      </div>
 
-      {isOpen && (
-        <tr className="admin-detail">
-          <td colSpan={7}>
-            <dl>
-              <div>
-                <dt>Alamat</dt>
-                <dd>{item.alamat}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{item.email || '-'}</dd>
-              </div>
-              <div>
-                <dt>Catatan</dt>
-                <dd>{item.catatan || '-'}</dd>
-              </div>
-            </dl>
-          </td>
-        </tr>
-      )}
+      {/* Cara kerja status */}
+      <section className="admin-card">
+        <div className="admin-card-head">
+          <div>
+            <h2>Cara kerja status</h2>
+            <p className="admin-card-sub">
+              Setiap pendaftar punya status. Ubah di halaman Pendaftar sesuai perkembangannya.
+              Angka di kartu atas adalah jumlah pendaftar pada tiap status.
+            </p>
+          </div>
+        </div>
+                <ol className="admin-steps">
+          {STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <li key={step.status} className={`admin-step tone-${step.tone}`}>
+                <div className="admin-step-head">
+                  <span className="admin-step-icon">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="admin-step-label">{step.label}</span>
+                </div>
+                <h3>{step.status}</h3>
+                <p>{step.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </>
   );
 }

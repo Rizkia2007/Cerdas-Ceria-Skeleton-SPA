@@ -32,6 +32,7 @@ const ProgramBerhitung = lazy(loaders.berhitung);
 // Halaman jarang dibuka: lazy biasa, tanpa diunduh lebih dulu
 const About = lazy(() => import('./pages/About.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
+const AdminRegistrants = lazy(() => import('./pages/AdminRegistrants.jsx'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'));
 const Components = lazy(() => import('./pages/Components.jsx'));
 
@@ -77,6 +78,7 @@ export default function App() {
             <Route path="/pendaftaran-berhasil" element={<RegisterSuccess />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/pendaftar" element={<AdminRegistrants />} />
             <Route path="/komponen" element={<Components />} />
             <Route path="/beranda" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />

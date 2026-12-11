@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff, LoaderCircle, TriangleAlert } from 'lucide-react';
-import { isLoggedIn, login } from '../utils/auth.js';
+import { isLoggedIn, login } from '../utils/adminApi.js';
 import './adminLogin.css';
 
 // Hiasan di panel kiri: balok huruf & angka (baca, tulis, hitung)
