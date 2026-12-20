@@ -357,8 +357,8 @@
 }
 
 .package-card.selected .outline-button {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--dark);
+  border-color: var(--dark);
   color: #fff;
 }
 
