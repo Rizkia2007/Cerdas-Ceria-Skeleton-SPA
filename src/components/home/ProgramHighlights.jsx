@@ -40,8 +40,7 @@ export default function ProgramHighlights() {
       <header className="home-section-head">
         <h2>Program Calistung</h2>
         <p>
-          Tiga Kemampuan Penting untuk Mengembangkan Fondasi Belajar Anak di
-          Masa Depan
+          Tiga Kemampuan Penting untuk Mengembangkan Fondasi Belajar Anak di Masa Depan
         </p>
       </header>
 

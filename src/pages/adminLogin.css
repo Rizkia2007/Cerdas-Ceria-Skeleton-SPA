@@ -21,8 +21,9 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: max(32px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px))
-    max(32px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+  padding: max(32px, env(safe-area-inset-top, 0px))
+    max(24px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px))
+    max(24px, env(safe-area-inset-left, 0px));
   background: #fff;
 }
 
@@ -43,7 +44,9 @@
   background: #fff;
   border: 1px solid #e6edf6;
   border-radius: 28px;
-  box-shadow: 0 8px 24px rgba(20, 60, 110, 0.1), 0 1px 3px rgba(20, 60, 110, 0.06);
+  box-shadow:
+    0 8px 24px rgba(20, 60, 110, 0.1),
+    0 1px 3px rgba(20, 60, 110, 0.06);
 }
 
 /* ---------- Bagian 1: panel biru ---------- */
@@ -79,7 +82,11 @@
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03));
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.03)
+  );
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
   pointer-events: none;
 }
@@ -153,22 +160,36 @@
   left: 38px;
 }
 
-.login-block:nth-child(2) { animation-delay: -0.8s; }
-.login-block:nth-child(3) { animation-delay: -1.6s; }
-.login-block:nth-child(4) { animation-delay: -2.4s; }
-.login-block:nth-child(5) { animation-delay: -3.2s; }
-.login-block:nth-child(6) { animation-delay: -4s; }
+.login-block:nth-child(2) {
+  animation-delay: -0.8s;
+}
+.login-block:nth-child(3) {
+  animation-delay: -1.6s;
+}
+.login-block:nth-child(4) {
+  animation-delay: -2.4s;
+}
+.login-block:nth-child(5) {
+  animation-delay: -3.2s;
+}
+.login-block:nth-child(6) {
+  animation-delay: -4s;
+}
 
 .login-block--yellow {
   color: #1473d6;
   background: #ffd24d;
-  box-shadow: 0 8px 18px rgba(8, 50, 110, 0.25), inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 8px 18px rgba(8, 50, 110, 0.25),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.08);
 }
 
 .login-block--white {
   color: #1473d6;
   background: #fff;
-  box-shadow: 0 8px 18px rgba(8, 50, 110, 0.25), inset 0 -4px 0 rgba(20, 115, 214, 0.1);
+  box-shadow:
+    0 8px 18px rgba(8, 50, 110, 0.25),
+    inset 0 -4px 0 rgba(20, 115, 214, 0.1);
 }
 
 .login-block--glass {
@@ -181,8 +202,13 @@
 }
 
 @keyframes login-float {
-  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
-  50% { transform: rotate(var(--r, 0deg)) translateY(-6px); }
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg)) translateY(0);
+  }
+  50% {
+    transform: rotate(var(--r, 0deg)) translateY(-6px);
+  }
 }
 
 /* ---------- Bagian 2: form ---------- */
@@ -243,7 +269,10 @@
   border-radius: 12px;
   padding: 0 16px;
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
 }
 
 .login-form input::placeholder {
@@ -287,7 +316,9 @@
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .login-toggle:hover {
@@ -351,7 +382,10 @@
   border-radius: 999px;
   box-shadow: 0 10px 22px rgba(31, 139, 242, 0.3);
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.1s,
+    box-shadow 0.15s;
 }
 
 .login-submit:hover {
@@ -373,7 +407,9 @@
 }
 
 @keyframes login-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .login-back {
@@ -391,8 +427,10 @@
 /* ---------- Tablet & HP: dua bagian ditumpuk, tetap satu kartu ---------- */
 @media (max-width: 820px) {
   .login-page {
-    padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
-      max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    padding: max(20px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
   }
 
   .login-shell {

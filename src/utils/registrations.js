@@ -39,9 +39,7 @@ export function addRegistration(data) {
 
 export function updateStatus(id, status) {
   return save(
-    getRegistrations().map((item) =>
-      item.id === id ? { ...item, status } : item
-    )
+    getRegistrations().map((item) => (item.id === id ? { ...item, status } : item)),
   );
 }
 

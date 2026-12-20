@@ -18,10 +18,10 @@ export default function Home() {
           </h1>
           <p>
             Di <span className="brand-blue">Cerdas</span>{' '}
-            <span className="brand-yellow">Ceria</span>, anak belajar
-            membaca, menulis dan berhitung dengan cara yang menyenangkan
-            dalam suasana yang nyaman dan aman, didampingi tutor
-            berpengalaman, dan fasilitas yang mendukung perkembangan mereka.
+            <span className="brand-yellow">Ceria</span>, anak belajar membaca, menulis dan
+            berhitung dengan cara yang menyenangkan dalam suasana yang nyaman dan aman,
+            didampingi tutor berpengalaman, dan fasilitas yang mendukung perkembangan
+            mereka.
           </p>
         </div>
 

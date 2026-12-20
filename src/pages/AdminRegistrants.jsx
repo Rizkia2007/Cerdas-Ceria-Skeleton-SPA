@@ -81,7 +81,7 @@ function Registrants() {
   const reqId = useRef(0);
   const toastTimer = useRef(null);
 
-    const chipsRef = useRef(null);
+  const chipsRef = useRef(null);
   const [chipsEdge, setChipsEdge] = useState({ left: false, right: false });
 
   // Apakah deretan filter status masih bisa digeser ke kiri / kanan?
@@ -107,10 +107,11 @@ function Registrants() {
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
-    // Cek petunjuk geser saat ukuran layar berubah
+  // Cek petunjuk geser saat ukuran layar berubah
   useEffect(() => {
     const el = chipsRef.current;
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(checkChips) : null;
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(checkChips) : null;
     if (el && observer) observer.observe(el);
     window.addEventListener('resize', checkChips);
     return () => {
@@ -239,7 +240,7 @@ function Registrants() {
         </button>
       </header>
 
-            {/* Filter status: bisa digeser di layar sempit */}
+      {/* Filter status: bisa digeser di layar sempit */}
       <div
         className={`admin-chips-wrap${chipsEdge.left ? ' has-left' : ''}${chipsEdge.right ? ' has-right' : ''}`}
       >
@@ -333,7 +334,11 @@ function Registrants() {
             <>
               <h3>Tidak ada data yang cocok</h3>
               <p>Coba kata kunci lain atau tampilkan semua status.</p>
-              <button type="button" className="admin-btn admin-btn--ghost" onClick={resetFilters}>
+              <button
+                type="button"
+                className="admin-btn admin-btn--ghost"
+                onClick={resetFilters}
+              >
                 <RotateCcw size={16} aria-hidden="true" />
                 Reset filter
               </button>
@@ -375,7 +380,11 @@ function Registrants() {
                       <span className="admin-cell-sub">{formatTime(item.createdAt)}</span>
                     </td>
                     <td>
-                      <button type="button" className="admin-namebtn" onClick={() => setDetail(item)}>
+                      <button
+                        type="button"
+                        className="admin-namebtn"
+                        onClick={() => setDetail(item)}
+                      >
                         {item.namaAnak}
                       </button>
                     </td>
@@ -388,7 +397,11 @@ function Registrants() {
                       <StatusSelect item={item} onChange={changeStatus} />
                     </td>
                     <td className="is-right">
-                      <RowActions item={item} onDetail={setDetail} onDelete={setToDelete} />
+                      <RowActions
+                        item={item}
+                        onDetail={setDetail}
+                        onDelete={setToDelete}
+                      />
                     </td>
                   </tr>
                 ))}
@@ -445,7 +458,10 @@ function Registrants() {
             <div className="admin-pager-right">
               <label className="admin-perpage">
                 Tampilkan
-                <select value={perPage} onChange={(e) => setPerPage(Number(e.target.value))}>
+                <select
+                  value={perPage}
+                  onChange={(e) => setPerPage(Number(e.target.value))}
+                >
                   {PER_PAGE_OPTIONS.map((n) => (
                     <option key={n} value={n}>
                       {n}
@@ -481,7 +497,7 @@ function Registrants() {
                     <span key={p} className="admin-pager-gap">
                       …
                     </span>
-                  )
+                  ),
                 )}
 
                 <span className="admin-pager-compact">
@@ -512,10 +528,18 @@ function Registrants() {
           onClose={() => setToDelete(null)}
           footer={
             <>
-              <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setToDelete(null)}>
+              <button
+                type="button"
+                className="admin-btn admin-btn--ghost"
+                onClick={() => setToDelete(null)}
+              >
                 Batal
               </button>
-              <button type="button" className="admin-btn admin-btn--danger" onClick={confirmDelete}>
+              <button
+                type="button"
+                className="admin-btn admin-btn--danger"
+                onClick={confirmDelete}
+              >
                 <Trash2 size={16} aria-hidden="true" />
                 Ya, hapus
               </button>
@@ -523,8 +547,8 @@ function Registrants() {
           }
         >
           <p className="admin-confirm-text">
-            Pendaftaran <strong>{toDelete.namaAnak}</strong> (orang tua: {toDelete.namaOrtu}) akan
-            dihapus permanen dan tidak bisa dikembalikan.
+            Pendaftaran <strong>{toDelete.namaAnak}</strong> (orang tua:{' '}
+            {toDelete.namaOrtu}) akan dihapus permanen dan tidak bisa dikembalikan.
           </p>
         </Dialog>
       ) : detail ? (
@@ -714,7 +738,12 @@ function Dialog({ title, size = 'md', onClose, children, footer }) {
       >
         <header className="admin-dialog-head">
           <h2 id="admin-dialog-title">{title}</h2>
-          <button type="button" className="admin-iconbtn" onClick={onClose} aria-label="Tutup">
+          <button
+            type="button"
+            className="admin-iconbtn"
+            onClick={onClose}
+            aria-label="Tutup"
+          >
             <X size={18} />
           </button>
         </header>

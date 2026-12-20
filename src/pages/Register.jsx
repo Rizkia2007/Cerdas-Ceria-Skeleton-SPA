@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Banknote, Check, ChevronDown, CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import {
+  Banknote,
+  Check,
+  ChevronDown,
+  CheckCircle2,
+  AlertCircle,
+  Info,
+  X,
+} from 'lucide-react';
 import { createRegistration } from '../utils/adminApi.js';
 import './register.css';
 import './registerTweaks.css';
@@ -66,7 +74,15 @@ const emptyForm = {
 };
 
 // Urutan field = urutan di layar (dipakai untuk fokus ke error pertama)
-const fieldOrder = ['namaOrtu', 'whatsapp', 'email', 'alamat', 'namaAnak', 'usia', 'catatan'];
+const fieldOrder = [
+  'namaOrtu',
+  'whatsapp',
+  'email',
+  'alamat',
+  'namaAnak',
+  'usia',
+  'catatan',
+];
 const requiredFields = ['namaOrtu', 'whatsapp', 'alamat', 'namaAnak', 'usia'];
 
 /* ============================================================
@@ -88,9 +104,11 @@ function formatPhone(v) {
   const p = cleanPhone(v);
   if (/^0\d+$/.test(p)) return p.replace(/(\d{4})(?=\d)/g, '$1 ');
   if (/^\+62\d+$/.test(p)) {
-    const rest = p.slice(3).replace(/^(\d{3})(\d{4})?(\d+)?$/, (m, a, b, c) =>
-      [a, b, c].filter(Boolean).join(' ')
-    );
+    const rest = p
+      .slice(3)
+      .replace(/^(\d{3})(\d{4})?(\d+)?$/, (m, a, b, c) =>
+        [a, b, c].filter(Boolean).join(' '),
+      );
     return `+62 ${rest}`;
   }
   return v;
@@ -102,7 +120,10 @@ function validateName(value, label, min) {
 
   const bad = [...new Set(value.match(/[^\p{L}\s.'-]/gu) || [])];
   if (bad.length) {
-    const list = bad.slice(0, 3).map((c) => `"${c}"`).join(' ');
+    const list = bad
+      .slice(0, 3)
+      .map((c) => `"${c}"`)
+      .join(' ');
     return err(`${label} tidak boleh berisi simbol ${list}.`);
   }
 
@@ -213,7 +234,7 @@ function validateField(name, rawValue) {
       }
       if (value.length < 10) {
         return wip(
-          `Alamat masih singkat, tambah ${10 - value.length} karakter lagi (nama jalan, nomor, kota).`
+          `Alamat masih singkat, tambah ${10 - value.length} karakter lagi (nama jalan, nomor, kota).`,
         );
       }
       return null;
@@ -292,7 +313,7 @@ export default function Register() {
     setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
-    const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (submitting) return;
 
@@ -332,7 +353,9 @@ export default function Register() {
         jadwal: registration.jadwal,
       });
     } catch {
-      setSubmitError('Pendaftaran belum terkirim. Periksa koneksi internet Anda lalu coba lagi.');
+      setSubmitError(
+        'Pendaftaran belum terkirim. Periksa koneksi internet Anda lalu coba lagi.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -383,21 +406,21 @@ export default function Register() {
       {/* Banner Pendaftaran */}
       <section className="register-banner">
         <div className="register-character">
-        <img
-          src="/images/register/hero.png"
-          alt="Maskot Cerdas Ceria"
-          width="500"
-          height="450"
-          fetchpriority="high"
-        />
-      </div>
+          <img
+            src="/images/register/hero.png"
+            alt="Maskot Cerdas Ceria"
+            width="500"
+            height="450"
+            fetchpriority="high"
+          />
+        </div>
 
         <div>
           <span className="register-badge">Yuk, Daftar Sekarang</span>
           <h1>Daftar Kursus Cerdas Ceria</h1>
           <p>
-            Yuk, daftarkan si kecil untuk belajar membaca, menulis,
-            dan berhitung dengan cara yang menyenangkan
+            Yuk, daftarkan si kecil untuk belajar membaca, menulis, dan berhitung dengan
+            cara yang menyenangkan
           </p>
         </div>
       </section>
@@ -413,7 +436,9 @@ export default function Register() {
 
           <div className="form-grid">
             <label>
-              <span>Nama Lengkap <b>*</b></span>
+              <span>
+                Nama Lengkap <b>*</b>
+              </span>
               <input
                 type="text"
                 {...fieldProps('namaOrtu')}
@@ -425,7 +450,9 @@ export default function Register() {
             </label>
 
             <label>
-              <span>Nomor WhatsApp <b>*</b></span>
+              <span>
+                Nomor WhatsApp <b>*</b>
+              </span>
               <input
                 type="tel"
                 {...fieldProps('whatsapp')}
@@ -438,7 +465,9 @@ export default function Register() {
             </label>
 
             <label>
-              <span>Email <small>(opsional)</small></span>
+              <span>
+                Email <small>(opsional)</small>
+              </span>
               <input
                 type="text"
                 {...fieldProps('email')}
@@ -453,7 +482,9 @@ export default function Register() {
             </label>
 
             <label>
-              <span>Alamat Domisili <b>*</b></span>
+              <span>
+                Alamat Domisili <b>*</b>
+              </span>
               <input
                 type="text"
                 {...fieldProps('alamat')}
@@ -475,7 +506,9 @@ export default function Register() {
 
           <div className="form-grid">
             <label>
-              <span>Nama Anak <b>*</b></span>
+              <span>
+                Nama Anak <b>*</b>
+              </span>
               <input
                 type="text"
                 {...fieldProps('namaAnak')}
@@ -486,7 +519,9 @@ export default function Register() {
             </label>
 
             <label>
-              <span>Usia <b>*</b></span>
+              <span>
+                Usia <b>*</b>
+              </span>
               <div className="select-wrapper">
                 <select
                   {...fieldProps('usia')}
@@ -588,7 +623,9 @@ export default function Register() {
         {/* Catatan */}
         <div className="form-section">
           <label className="notes-field">
-            <span>Catatan Tambahan <small>(opsional)</small></span>
+            <span>
+              Catatan Tambahan <small>(opsional)</small>
+            </span>
             <textarea
               {...fieldProps('catatan')}
               maxLength={300}
@@ -605,7 +642,9 @@ export default function Register() {
         <div className="form-progress">
           <div className="form-progress-text">
             <span>Isian wajib terisi benar</span>
-            <strong>{doneCount} dari {requiredFields.length}</strong>
+            <strong>
+              {doneCount} dari {requiredFields.length}
+            </strong>
           </div>
           <div
             className="form-progress-track"
@@ -624,11 +663,12 @@ export default function Register() {
         {submitAttempted && problemCount > 0 && (
           <p className="form-alert" role="alert">
             <AlertCircle size={18} aria-hidden="true" />
-            Masih ada {problemCount} isian yang perlu diperbaiki. Lihat pesan di bawah isian yang ditandai.
+            Masih ada {problemCount} isian yang perlu diperbaiki. Lihat pesan di bawah
+            isian yang ditandai.
           </p>
         )}
 
-                {submitError && (
+        {submitError && (
           <p className="form-alert" role="alert">
             <AlertCircle size={18} aria-hidden="true" />
             {submitError}
@@ -641,14 +681,12 @@ export default function Register() {
         </button>
 
         <p className="register-note">
-          Pembayaran dilakukan secara tunai di tempat kursus. Setelah mendaftar, tim kami akan
-          menghubungi Anda melalui WhatsApp.
+          Pembayaran dilakukan secara tunai di tempat kursus. Setelah mendaftar, tim kami
+          akan menghubungi Anda melalui WhatsApp.
         </p>
       </form>
 
-      {success && (
-        <SuccessModal data={success} onClose={resetForm} onHome={goHome} />
-      )}
+      {success && <SuccessModal data={success} onClose={resetForm} onHome={goHome} />}
     </main>
   );
 }
@@ -691,7 +729,8 @@ function SuccessModal({ data, onClose, onHome }) {
     const check = () => setCanScrollDown(hasMoreBelow(bodyRef.current));
     check();
 
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
     if (el && observer) observer.observe(el);
     window.addEventListener('resize', check);
 
@@ -711,7 +750,12 @@ function SuccessModal({ data, onClose, onHome }) {
         aria-describedby="modal-desc"
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" className="modal-close" aria-label="Tutup" onClick={onClose}>
+        <button
+          type="button"
+          className="modal-close"
+          aria-label="Tutup"
+          onClick={onClose}
+        >
           <X size={20} />
         </button>
 
@@ -724,7 +768,8 @@ function SuccessModal({ data, onClose, onHome }) {
 
             <h2 id="modal-title">Pendaftaran Berhasil!</h2>
             <p id="modal-desc" className="modal-lead">
-              Terima kasih, {data.namaOrtu}. Pendaftaran {data.namaAnak} sudah kami terima.
+              Terima kasih, {data.namaOrtu}. Pendaftaran {data.namaAnak} sudah kami
+              terima.
             </p>
 
             <dl className="modal-summary">
@@ -745,13 +790,14 @@ function SuccessModal({ data, onClose, onHome }) {
             <div className="modal-payment">
               <Banknote size={22} aria-hidden="true" />
               <p>
-                <strong>Pembayaran tunai di tempat kursus.</strong> Bayar langsung saat datang ke
-                tempat kursus, tidak perlu transfer.
+                <strong>Pembayaran tunai di tempat kursus.</strong> Bayar langsung saat
+                datang ke tempat kursus, tidak perlu transfer.
               </p>
             </div>
 
             <p className="modal-note">
-              Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi selanjutnya.
+              Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi
+              selanjutnya.
             </p>
           </div>
 
@@ -761,9 +807,7 @@ function SuccessModal({ data, onClose, onHome }) {
               type="button"
               className="modal-scroll-hint"
               aria-label="Gulir ke bawah"
-              onClick={() =>
-                bodyRef.current?.scrollBy({ top: 160, behavior: 'smooth' })
-              }
+              onClick={() => bodyRef.current?.scrollBy({ top: 160, behavior: 'smooth' })}
             >
               <ChevronDown size={18} aria-hidden="true" />
             </button>

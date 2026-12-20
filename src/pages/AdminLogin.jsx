@@ -71,7 +71,9 @@ export default function AdminLogin() {
       }
       setError('Username atau password salah. Silakan coba lagi.');
     } catch {
-      setError('Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.');
+      setError(
+        'Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.',
+      );
     }
     setLoading(false);
   };
@@ -90,7 +92,8 @@ export default function AdminLogin() {
           <div className="login-aside-copy">
             <p className="login-aside-title">Kelola pendaftaran dengan lebih rapi.</p>
             <p className="login-aside-text">
-              Pantau pendaftar baru dan tindak lanjuti setiap pendaftaran dari satu tempat.
+              Pantau pendaftar baru dan tindak lanjuti setiap pendaftaran dari satu
+              tempat.
             </p>
           </div>
 
@@ -161,13 +164,17 @@ export default function AdminLogin() {
                   autoComplete="current-password"
                   placeholder="Masukkan password"
                   aria-invalid={fieldErrors.password ? true : undefined}
-                  aria-describedby={fieldErrors.password ? 'login-password-msg' : undefined}
+                  aria-describedby={
+                    fieldErrors.password ? 'login-password-msg' : undefined
+                  }
                 />
                 <button
                   type="button"
                   className="login-toggle"
                   onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                  aria-label={
+                    showPassword ? 'Sembunyikan password' : 'Tampilkan password'
+                  }
                   aria-pressed={showPassword}
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}

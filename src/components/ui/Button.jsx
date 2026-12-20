@@ -13,7 +13,12 @@ export default function Button({
   type = 'button',
   onClick,
 }) {
-  const className = ['button', `button-${variant}`, size === 'small' && 'button-small', fullWidth && 'button-full']
+  const className = [
+    'button',
+    `button-${variant}`,
+    size === 'small' && 'button-small',
+    fullWidth && 'button-full',
+  ]
     .filter(Boolean)
     .join(' ');
   return (
