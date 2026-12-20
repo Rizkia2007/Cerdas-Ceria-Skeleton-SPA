@@ -5,8 +5,17 @@ import './ui.css';
  * color: 'white' | 'yellow' | 'pink' | 'blue' | 'green'
  * selected: kartu disorot (mis. paket yang dipilih)
  */
-export default function Card({ title, icon, color = 'white', selected = false, children, footer }) {
-  const className = ['ui-card', `ui-card-${color}`, selected && 'ui-card-selected'].filter(Boolean).join(' ');
+export default function Card({
+  title,
+  icon,
+  color = 'white',
+  selected = false,
+  children,
+  footer,
+}) {
+  const className = ['ui-card', `ui-card-${color}`, selected && 'ui-card-selected']
+    .filter(Boolean)
+    .join(' ');
   return (
     <article className={className}>
       {icon && <div className="ui-card-icon">{icon}</div>}

@@ -180,7 +180,9 @@
   padding: 0 11px;
   height: 32px;
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .register-page input::placeholder,
@@ -236,7 +238,9 @@
   border-radius: 18px;
   padding: 22px 16px 16px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .package-card:hover {
@@ -343,7 +347,9 @@
   cursor: pointer;
   text-decoration: none;
   text-align: center;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .outline-button:hover {
@@ -375,7 +381,9 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .schedule-option input {

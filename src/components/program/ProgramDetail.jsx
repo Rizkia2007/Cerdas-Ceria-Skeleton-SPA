@@ -81,14 +81,18 @@ export default function ProgramDetail({ data }) {
 
           <div className="dp-facts">
             <div className="dp-fact">
-              <span className="dp-fact-icon"><PeopleFill size={22} aria-hidden="true" /></span>
+              <span className="dp-fact-icon">
+                <PeopleFill size={22} aria-hidden="true" />
+              </span>
               <div className="dp-fact-text">
                 <strong>Frekuensi Pertemuan</strong>
                 <span>{schedule.frequency}</span>
               </div>
             </div>
             <div className="dp-fact">
-              <span className="dp-fact-icon"><ClockFill size={22} aria-hidden="true" /></span>
+              <span className="dp-fact-icon">
+                <ClockFill size={22} aria-hidden="true" />
+              </span>
               <div className="dp-fact-text">
                 <strong>Durasi Tiap Pertemuan</strong>
                 <span>{schedule.duration}</span>
@@ -102,7 +106,10 @@ export default function ProgramDetail({ data }) {
         <SectionTitle icon={JournalBookmarkFill}>Materi yang Didapatkan</SectionTitle>
         <div className="dp-materials">
           {data.materials.map((m, i) => (
-            <article className={`dp-card dp-card--${tones[i % tones.length]}`} key={m.title}>
+            <article
+              className={`dp-card dp-card--${tones[i % tones.length]}`}
+              key={m.title}
+            >
               <h3>
                 <span className="dp-num">{String(i + 1).padStart(2, '0')}</span>
                 {m.title}
@@ -133,9 +140,8 @@ export default function ProgramDetail({ data }) {
         <div className="dp-cta-text">
           <h2>Kamu sudah siap mulai belajar ?</h2>
           <p>
-            Pilih program yang sesuai dan daftarkan anak sekarang agar ia bisa
-            belajar dengan keceriaan bersama tutor
-            berpengalaman.
+            Pilih program yang sesuai dan daftarkan anak sekarang agar ia bisa belajar
+            dengan keceriaan bersama tutor berpengalaman.
           </p>
         </div>
         <div className="dp-cta-actions">

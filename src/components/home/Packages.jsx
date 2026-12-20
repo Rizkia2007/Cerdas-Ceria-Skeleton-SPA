@@ -78,8 +78,7 @@ export default function Packages() {
       <header className="home-section-head home-section-head--center">
         <h2>{'Kelas & Paket Belajar'}</h2>
         <p>
-          Pilih kelas yang sesuai kebutuhan anak atau lengkapi semuanya dalam
-          satu paket
+          Pilih kelas yang sesuai kebutuhan anak atau lengkapi semuanya dalam satu paket
         </p>
       </header>
 

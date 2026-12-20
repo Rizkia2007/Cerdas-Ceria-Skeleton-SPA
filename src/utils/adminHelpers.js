@@ -65,9 +65,11 @@ export function formatPhone(value) {
   const digits = String(value || '').replace(/[^\d+]/g, '');
   if (/^0\d+$/.test(digits)) return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
   if (/^\+62\d+$/.test(digits)) {
-    const rest = digits.slice(3).replace(/^(\d{3})(\d{4})?(\d+)?$/, (m, a, b, c) =>
-      [a, b, c].filter(Boolean).join(' ')
-    );
+    const rest = digits
+      .slice(3)
+      .replace(/^(\d{3})(\d{4})?(\d+)?$/, (m, a, b, c) =>
+        [a, b, c].filter(Boolean).join(' '),
+      );
     return `+62 ${rest}`;
   }
   return digits || String(value || '');
@@ -122,7 +124,7 @@ export function downloadCsv(rows) {
       r.status,
     ]
       .map(escape)
-      .join(',')
+      .join(','),
   );
   const csv = `\uFEFF${[header.map(escape).join(','), ...lines].join('\n')}`;
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));

@@ -23,8 +23,7 @@ export default function Header() {
 
     const onScroll = () => {
       const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) {
         setActive('kontak');
         return;
@@ -80,8 +79,8 @@ export default function Header() {
         <nav className="main-nav" aria-label="Navigasi utama">
           {items.map((item) => {
             const isActive =
-            (pathname === '/' && active === item.id) ||
-            (item.id === 'program' && pathname.startsWith('/program'));
+              (pathname === '/' && active === item.id) ||
+              (item.id === 'program' && pathname.startsWith('/program'));
             return (
               <Link
                 key={item.id}

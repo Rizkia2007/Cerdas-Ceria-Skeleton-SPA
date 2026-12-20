@@ -31,8 +31,8 @@ export default function WhyUs() {
             Cerdas Ceria ?
           </h2>
           <p className="home-why-lead">
-            Kami temani si kecil belajar Calistung dengan cara yang seru,
-            nyaman, dan penuh keceriaan
+            Kami temani si kecil belajar Calistung dengan cara yang seru, nyaman, dan
+            penuh keceriaan
           </p>
         </div>
 

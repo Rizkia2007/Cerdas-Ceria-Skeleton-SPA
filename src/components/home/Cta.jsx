@@ -17,8 +17,8 @@ export default function Cta() {
         <span className="home-pill">Yuk, Daftar Sekarang</span>
         <h2>Daftarkan Buah Hati Anda Sekarang !</h2>
         <p>
-          Bersama Cerdas Ceria, anak belajar dengan senang hati, tumbuh dengan
-          percaya diri
+          Bersama Cerdas Ceria, anak belajar dengan senang hati, tumbuh dengan percaya
+          diri
         </p>
       </div>
 

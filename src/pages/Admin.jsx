@@ -80,7 +80,8 @@ function Dashboard() {
       setRows(list);
       setError('');
     } catch {
-      if (id === reqId.current) setError('Data belum bisa dimuat. Periksa koneksi lalu coba lagi.');
+      if (id === reqId.current)
+        setError('Data belum bisa dimuat. Periksa koneksi lalu coba lagi.');
     }
   }, []);
 
@@ -161,7 +162,11 @@ function Dashboard() {
         {cards.map((card) => {
           const Icon = card.icon;
           return (
-            <Link key={card.label} to={card.to} className={`admin-stat tone-${card.tone}`}>
+            <Link
+              key={card.label}
+              to={card.to}
+              className={`admin-stat tone-${card.tone}`}
+            >
               <div className="admin-stat-top">
                 <span className="admin-stat-icon">
                   <Icon size={22} aria-hidden="true" />
@@ -262,12 +267,13 @@ function Dashboard() {
           <div>
             <h2>Cara kerja status</h2>
             <p className="admin-card-sub">
-              Setiap pendaftar punya status. Ubah di halaman Pendaftar sesuai perkembangannya.
-              Angka di kartu atas adalah jumlah pendaftar pada tiap status.
+              Setiap pendaftar punya status. Ubah di halaman Pendaftar sesuai
+              perkembangannya. Angka di kartu atas adalah jumlah pendaftar pada tiap
+              status.
             </p>
           </div>
         </div>
-                <ol className="admin-steps">
+        <ol className="admin-steps">
           {STEPS.map((step) => {
             const Icon = step.icon;
             return (

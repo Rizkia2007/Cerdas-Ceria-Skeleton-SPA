@@ -50,15 +50,13 @@ export default function Testimonials() {
   const [active, setActive] = useState(0);
 
   // Hitung kartu mana yang sedang di tengah saat digeser
-    const handleScroll = () => {
+  const handleScroll = () => {
     const el = trackRef.current;
     if (!el || el.children.length < 2) return;
     const step = el.children[1].offsetLeft - el.children[0].offsetLeft;
     if (step <= 0) return;
     const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    const index = atEnd
-      ? testimonials.length - 1
-      : Math.round(el.scrollLeft / step);
+    const index = atEnd ? testimonials.length - 1 : Math.round(el.scrollLeft / step);
     setActive(Math.min(Math.max(index, 0), testimonials.length - 1));
   };
 
@@ -75,10 +73,7 @@ export default function Testimonials() {
     <section className="home-testi" id="testimoni">
       <header className="home-section-head">
         <h2>Kata Mereka Tentang Cerdas Ceria</h2>
-        <p>
-          Baca langsung testimoni dari orang tua yang sudah merasakan
-          manfaatnya
-        </p>
+        <p>Baca langsung testimoni dari orang tua yang sudah merasakan manfaatnya</p>
       </header>
 
       <div

@@ -30,7 +30,11 @@ export const berhitung = {
   materials: [
     {
       title: 'Belajar Mengenal Angka',
-      items: ['Mengenal angka 0–20', 'Membedakan angka dan jumlah benda', 'Menyebut dan menulis angka'],
+      items: [
+        'Mengenal angka 0–20',
+        'Membedakan angka dan jumlah benda',
+        'Menyebut dan menulis angka',
+      ],
     },
     {
       title: 'Belajar Menghitung Dasar',
@@ -38,15 +42,27 @@ export const berhitung = {
     },
     {
       title: 'Penjumlahan & Pengurangan',
-      items: ['Mengenal penjumlahan dan pengurangan', 'Menghitung dengan benda dan angka', 'Latihan soal sederhana'],
+      items: [
+        'Mengenal penjumlahan dan pengurangan',
+        'Menghitung dengan benda dan angka',
+        'Latihan soal sederhana',
+      ],
     },
     {
       title: 'Perkalian & Pembagian',
-      items: ['Mengenal perkalian dan pembagian', 'Menghitung dengan angka sederhana', 'Latihan soal sederhana'],
+      items: [
+        'Mengenal perkalian dan pembagian',
+        'Menghitung dengan angka sederhana',
+        'Latihan soal sederhana',
+      ],
     },
     {
       title: 'Belajar Latihan Soal',
-      items: ['Memahami soal berdasarkan situasi sehari-hari', 'Menentukan operasi hitung yang benar', 'Menyelesaikan soal sederhana'],
+      items: [
+        'Memahami soal berdasarkan situasi sehari-hari',
+        'Menentukan operasi hitung yang benar',
+        'Menyelesaikan soal sederhana',
+      ],
     },
   ],
 };
@@ -70,23 +86,43 @@ export const membaca = {
   materials: [
     {
       title: 'Belajar Mengenal Huruf',
-      items: ['Mengenal huruf A–Z', 'Membedakan huruf besar dan kecil', 'Mengenal bunyi tiap huruf'],
+      items: [
+        'Mengenal huruf A–Z',
+        'Membedakan huruf besar dan kecil',
+        'Mengenal bunyi tiap huruf',
+      ],
     },
     {
       title: 'Belajar Mengenal Suku Kata',
-      items: ['Mengenal gabungan huruf', 'Membaca suku kata sederhana', 'Menggabungkan suku kata menjadi kata'],
+      items: [
+        'Mengenal gabungan huruf',
+        'Membaca suku kata sederhana',
+        'Menggabungkan suku kata menjadi kata',
+      ],
     },
     {
       title: 'Belajar Membaca Kata',
-      items: ['Membaca kata sederhana', 'Membaca kata dengan kombinasi huruf', 'Latihan membaca kata sehari-hari'],
+      items: [
+        'Membaca kata sederhana',
+        'Membaca kata dengan kombinasi huruf',
+        'Latihan membaca kata sehari-hari',
+      ],
     },
     {
       title: 'Belajar Membaca Kalimat',
-      items: ['Membaca kalimat-kalimat pendek', 'Membaca dan mengenali tanda baca sederhana', 'Latihan membaca dengan lebih lancar'],
+      items: [
+        'Membaca kalimat-kalimat pendek',
+        'Membaca dan mengenali tanda baca sederhana',
+        'Latihan membaca dengan lebih lancar',
+      ],
     },
     {
       title: 'Belajar Memahami Bacaan',
-      items: ['Memahami isi bacaan pendek', 'Menjawab pertanyaan sederhana dari teks yang dibaca', 'Belajar menceritakan kembali isi bacaan'],
+      items: [
+        'Memahami isi bacaan pendek',
+        'Menjawab pertanyaan sederhana dari teks yang dibaca',
+        'Belajar menceritakan kembali isi bacaan',
+      ],
     },
   ],
 };
@@ -110,23 +146,43 @@ export const menulis = {
   materials: [
     {
       title: 'Belajar Menulis Dasar',
-      items: ['Mengenal bentuk-bentuk huruf', 'Menulis huruf besar dan kecil', 'Latihan mengikuti pola huruf'],
+      items: [
+        'Mengenal bentuk-bentuk huruf',
+        'Menulis huruf besar dan kecil',
+        'Latihan mengikuti pola huruf',
+      ],
     },
     {
       title: 'Belajar Menulis Kata & Suku Kata',
-      items: ['Menulis suku kata', 'Menulis kata sederhana', 'Menyalin kata dengan benar'],
+      items: [
+        'Menulis suku kata',
+        'Menulis kata sederhana',
+        'Menyalin kata dengan benar',
+      ],
     },
     {
       title: 'Belajar Menulis Kalimat',
-      items: ['Menyusun kata menjadi kalimat', 'Menulis kalimat sederhana', 'Menggunakan huruf besar dan tanda baca'],
+      items: [
+        'Menyusun kata menjadi kalimat',
+        'Menulis kalimat sederhana',
+        'Menggunakan huruf besar dan tanda baca',
+      ],
     },
     {
       title: 'Belajar Menulis dengan Rapi',
-      items: ['Belajar mengatur ukuran tulisan', 'Belajar menjaga jarak antar huruf dan kata', 'Menulis mengikuti garis'],
+      items: [
+        'Belajar mengatur ukuran tulisan',
+        'Belajar menjaga jarak antar huruf dan kata',
+        'Menulis mengikuti garis',
+      ],
     },
     {
       title: 'Melatih Kemampuan Menulis',
-      items: ['Menyalin kalimat pendek', 'Menulis berdasarkan gambar', 'Latihan menulis mandiri'],
+      items: [
+        'Menyalin kalimat pendek',
+        'Menulis berdasarkan gambar',
+        'Latihan menulis mandiri',
+      ],
     },
   ],
 };

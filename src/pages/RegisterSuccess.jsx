@@ -40,8 +40,7 @@ export default function RegisterSuccess() {
         </dl>
 
         <p className="success-note">
-          Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi
-          selanjutnya.
+          Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi selanjutnya.
         </p>
 
         <Link to="/" className="success-button">

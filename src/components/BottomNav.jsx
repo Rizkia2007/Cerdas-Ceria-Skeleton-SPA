@@ -1,13 +1,26 @@
 import { NavLink } from 'react-router-dom';
 import {
-  House, HouseFill, Book, BookFill, PencilSquare,
-  Image as ImageIcon, ImageFill, Telephone, TelephoneFill,
+  House,
+  HouseFill,
+  Book,
+  BookFill,
+  PencilSquare,
+  Image as ImageIcon,
+  ImageFill,
+  Telephone,
+  TelephoneFill,
 } from 'react-bootstrap-icons';
 
 const tabs = [
   { to: '/', label: 'Beranda', icon: House, active: HouseFill, end: true },
   { to: '/program', label: 'Program', icon: Book, active: BookFill },
-  { to: '/pendaftaran', label: 'Daftar', icon: PencilSquare, active: PencilSquare, primary: true },
+  {
+    to: '/pendaftaran',
+    label: 'Daftar',
+    icon: PencilSquare,
+    active: PencilSquare,
+    primary: true,
+  },
   { to: '/kegiatan', label: 'Kegiatan', icon: ImageIcon, active: ImageFill },
   { to: '/kontak', label: 'Kontak', icon: Telephone, active: TelephoneFill },
 ];

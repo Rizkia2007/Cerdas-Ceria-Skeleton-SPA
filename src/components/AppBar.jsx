@@ -31,7 +31,12 @@ export default function AppBar() {
   return (
     <header className="app-bar">
       {!isRoot && (
-        <button type="button" className="app-bar-back" onClick={goBack} aria-label="Kembali">
+        <button
+          type="button"
+          className="app-bar-back"
+          onClick={goBack}
+          aria-label="Kembali"
+        >
           <ChevronLeft size={26} aria-hidden="true" />
         </button>
       )}

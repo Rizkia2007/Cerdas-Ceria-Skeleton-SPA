@@ -60,8 +60,7 @@ export default function Activities() {
         <span className="home-pill">Kegiatan Belajar</span>
         <h2>Serunya Belajar di Cerdas Ceria</h2>
         <p>
-          Anak belajar sambil bermain lewat kegiatan yang seru, aktif, dan
-          menyenangkan
+          Anak belajar sambil bermain lewat kegiatan yang seru, aktif, dan menyenangkan
         </p>
       </header>
 

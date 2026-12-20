@@ -78,7 +78,11 @@ function Shell({ children }) {
             <ExternalLink aria-hidden="true" />
             Lihat website
           </Link>
-          <button type="button" className="admin-nav-link admin-nav-link--danger" onClick={handleLogout}>
+          <button
+            type="button"
+            className="admin-nav-link admin-nav-link--danger"
+            onClick={handleLogout}
+          >
             <LogOut aria-hidden="true" />
             Keluar
           </button>

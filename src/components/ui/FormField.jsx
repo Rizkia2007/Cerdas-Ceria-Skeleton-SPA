@@ -38,8 +38,12 @@ export default function FormField({
   if (type === 'select') {
     control = (
       <select {...common} defaultValue={value === undefined ? '' : undefined}>
-        <option value="" disabled>{placeholder || 'Pilih salah satu'}</option>
-        {options.map((o) => <option key={o}>{o}</option>)}
+        <option value="" disabled>
+          {placeholder || 'Pilih salah satu'}
+        </option>
+        {options.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
       </select>
     );
   } else if (type === 'textarea') {
@@ -57,7 +61,10 @@ export default function FormField({
       </label>
       {control}
       {(error || hint) && (
-        <p id={messageId} className={error ? 'ui-message ui-message-error' : 'ui-message'}>
+        <p
+          id={messageId}
+          className={error ? 'ui-message ui-message-error' : 'ui-message'}
+        >
           {error || hint}
         </p>
       )}
