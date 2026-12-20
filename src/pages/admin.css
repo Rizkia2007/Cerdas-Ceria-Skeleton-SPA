@@ -329,7 +329,7 @@
 }
 
 .admin-btn--primary {
-  background: var(--blue);
+  background: var(--dark);
   color: #fff;
 }
 
@@ -928,8 +928,8 @@
 }
 
 .admin-chip.is-active {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--dark);
+  background: var(--dark);
   color: #fff;
   font-weight: 600;
 }
@@ -1224,8 +1224,8 @@
 }
 
 .admin-pagebtn.is-active {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--dark);
+  background: var(--dark);
   color: #fff;
   font-weight: 600;
 }
