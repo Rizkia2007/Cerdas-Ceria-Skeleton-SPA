@@ -68,7 +68,7 @@ describe('timeAgo', () => {
     vi.setSystemTime(new Date('2026-12-20T12:00:00Z'));
     const ago = (ms) => new Date(Date.now() - ms).toISOString();
 
-    expect(timeAgo(ago(10 * 1000))).toBe('Baru saja');
+    expect(timeAgo(ago(10 * 1000))).toBe('Salah');
     expect(timeAgo(ago(5 * 60 * 1000))).toBe('5 menit lalu');
     expect(timeAgo(ago(3 * 3600 * 1000))).toBe('3 jam lalu');
     expect(timeAgo(ago(30 * 3600 * 1000))).toBe('Kemarin');
